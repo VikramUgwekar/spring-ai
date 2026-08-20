@@ -20,16 +20,32 @@ public class UseCaseController {
     private final String embeddingModel;
 
     UseCaseController(ModelAvailability availability,
-                      @Value("${spring.ai.openai.chat.model:unset}") String chatModel,
-                      @Value("${spring.ai.openai.embedding.model:unset}") String embeddingModel) {
+                      @Value("${spring.ai.model.chat:openai}") String aiProvider,
+                      @Value("${spring.ai.model.embedding.text:openai}") String embeddingProvider,
+                      @Value("${spring.ai.openai.chat.model:unset}") String openaiChatModel,
+                      @Value("${spring.ai.openai.embedding.model:unset}") String openaiEmbeddingModel,
+                      @Value("${spring.ai.anthropic.chat.model:unset}") String anthropicChatModel,
+                      @Value("${spring.ai.google.genai.chat.model:unset}") String googleChatModel,
+                      @Value("${spring.ai.google.genai.embedding.text.model:unset}") String googleEmbeddingModel) {
         this.availability = availability;
-        this.chatModel = chatModel;
-        this.embeddingModel = embeddingModel;
+        // Select model name based on provider
+        this.chatModel = switch (aiProvider.toLowerCase()) {
+            case "openai" -> openaiChatModel;
+            case "anthropic" -> anthropicChatModel;
+            case "google-genai" -> googleChatModel;
+            default -> openaiChatModel;
+        };
+        // Select embedding model based on provider
+        this.embeddingModel = switch (embeddingProvider.toLowerCase()) {
+            case "openai" -> openaiEmbeddingModel;
+            case "google-genai" -> googleEmbeddingModel;
+            default -> openaiEmbeddingModel;
+        };
     }
 
     @GetMapping("/status")
     Status status() {
-        return new Status(availability.isConfigured(), availability.baseUrl(), chatModel, embeddingModel);
+        return new Status(availability.isConfigured(), availability.getProvider(), chatModel, embeddingModel);
     }
 
     @GetMapping("/use-cases")
@@ -139,16 +155,15 @@ public class UseCaseController {
                 new UseCase("image", "Image generation",
                         """
                         Image models follow the same call(prompt) shape as chat models, so options and \
-                        observability work the same way.""",
+                        observability work the same way. Currently supports OpenAI-compatible providers.""",
                         "POST /api/images",
                         """
-                        imageModel.call(new ImagePrompt(prompt,
-                                OpenAiImageOptions.builder().size("1024x1024").n(1).build()));"""));
+                        imageModel.call(new ImagePrompt(prompt));"""));
     }
 
     record UseCase(String id, String title, String description, String endpoint, String snippet) {
     }
 
-    record Status(boolean configured, String baseUrl, String chatModel, String embeddingModel) {
+    record Status(boolean configured, String provider, String chatModel, String embeddingModel) {
     }
 }

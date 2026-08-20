@@ -9,9 +9,13 @@ spring:
       max-file-size: 10MB
       max-request-size: 10MB
   ai:
+    # Provider selection: openai, anthropic, google-genai
+    model:
+      chat: ${AI_PROVIDER:openai}
+      embedding:
+        text: ${EMBEDDING_PROVIDER:openaii}
+    # OpenAI Configuration (also works with OpenAI-compatible servers like Ollama, Azure, OpenRouter)
     openai:
-      # Works with any OpenAI-compatible server: set OPENAI_BASE_URL to
-      # http://localhost:11434 for Ollama, or to an Azure/OpenRouter endpoint.
       api-key: ${OPENAI_API_KEY:}
       base-url: ${OPENAI_BASE_URL:https://api.openai.com}
       chat:
@@ -21,12 +25,32 @@ spring:
         model: ${EMBEDDING_MODEL:text-embedding-3-small}
       image:
         model: ${IMAGE_MODEL:gpt-image-1}
+    # Anthropic Claude Configuration
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:}
+      base-url: ${ANTHROPIC_BASE_URL:api.anthropic.com}
+      chat:
+        model: ${CHAT_MODEL:claude-3-5-sonnet-20241022}
+        temperature: 0.7
+        max-tokens: 4096
+    # Google GenAI (Gemini Developer API) Configuration
+    google:
+      genai:
+        api-key: ${GOOGLE_GENAI_API_KEY:}
+        project-id: ${GOOGLE_GENAI_PROJECT_ID:} # Required for embeddings
+        chat:
+          model: ${CHAT_MODEL:gemini-3.5-flash}
+          temperature: 0.7
+        embedding:
+          api-key: ${GOOGLE_GENAI_API_KEY:}
+          text:
+            model: ${EMBEDDING_MODEL:gemini-embedding-001}
 
 app:
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
   rag:
-    load-samples: true
+    load-samples: ${RAG_LOAD_SAMPLES:true}
 
 logging:
   level:

@@ -35,6 +35,10 @@ class SampleKnowledgeLoader implements ApplicationRunner {
             log.warn("Skipping sample ingestion: no model provider configured");
             return;
         }
+        if (!availability.isEmbeddingConfigured()) {
+            log.warn("Skipping sample ingestion: no embedding model configured (requires OpenAI API key)");
+            return;
+        }
         Resource[] resources = new PathMatchingResourcePatternResolver()
                 .getResources("classpath:knowledge-base/*.md");
         for (Resource resource : resources) {

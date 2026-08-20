@@ -5,7 +5,6 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.ai.image.ImageModel;
 import org.springframework.ai.image.ImagePrompt;
-import org.springframework.ai.openai.OpenAiImageOptions;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -29,8 +28,9 @@ public class ImageController {
     @PostMapping
     GeneratedImage generate(@Valid @RequestBody ImageRequest request) {
         availability.requireConfigured();
-        var response = imageModel.call(new ImagePrompt(request.prompt(),
-                OpenAiImageOptions.builder().size(request.sizeOrDefault()).n(1).build()));
+        // For now, image generation primarily works with OpenAI
+        // Other providers may be added as they support image generation
+        var response = imageModel.call(new ImagePrompt(request.prompt()));
         var image = response.getResult().getOutput();
         return new GeneratedImage(image.getUrl(), image.getB64Json());
     }
