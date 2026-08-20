@@ -1,0 +1,66 @@
+header {
+  border-bottom: 1px solid #1e293b;
+  padding: 1rem 1.5rem;
+}
+
+header h1 {
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+}
+
+.ok {
+  color: #4ade80;
+}
+
+.warn {
+  color: #fbbf24;
+}
+
+.meta {
+  color: #94a3b8;
+}
+
+.layout {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+nav {
+  display: flex;
+  flex: 0 0 200px;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+nav a {
+  border-radius: 8px;
+  color: #cbd5e1;
+  padding: 0.4rem 0.6rem;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: #1e293b;
+}
+
+nav a.active {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}

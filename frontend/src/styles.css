@@ -1,0 +1,92 @@
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: #020617;
+  color: #e2e8f0;
+  font-family:
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: #f8fafc;
+}
+
+code,
+pre {
+  font-family: 'Cascadia Mono', 'Consolas', monospace;
+}
+
+.panel {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+}
+
+.panel h3 {
+  margin: 0;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  gap: 0.25rem;
+}
+
+label.inline {
+  align-items: center;
+  flex-direction: row;
+  gap: 0.5rem;
+}
+
+input,
+textarea,
+select {
+  background: #020617;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  color: inherit;
+  font: inherit;
+  padding: 0.45rem 0.6rem;
+}
+
+input[type='number'] {
+  max-width: 7rem;
+}
+
+button {
+  align-self: flex-start;
+  background: #1d4ed8;
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  padding: 0.5rem 1rem;
+}
+
+button:disabled {
+  background: #334155;
+  cursor: progress;
+}
+
+.error {
+  background: #431417;
+  border: 1px solid #7f1d1d;
+  border-radius: 8px;
+  color: #fca5a5;
+  padding: 0.6rem 0.9rem;
+}
