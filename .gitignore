@@ -1,0 +1,17 @@
+# Maven
+target/
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# IDEs
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+
+# Local configuration
+.env
